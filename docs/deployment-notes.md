@@ -1,24 +1,38 @@
 # Unity WebGL Deployment Notes
 
-The supplied build uses gzip-compressed Unity assets:
+The original supplied build used gzip-compressed Unity assets. Some static
+hosting configurations did not return the required `Content-Encoding: gzip`
+header, causing the Unity framework file to fail during parsing.
 
-- `Rolling Ball.data.gz`
-- `Rolling Ball.framework.js.gz`
-- `Rolling Ball.wasm.gz`
+This project now deploys unpacked assets:
 
-The deployment must return the correct `Content-Encoding` and `Content-Type` headers. The included `vercel.json` configures these headers for Vercel.
+- `Build/RollingBall.data`
+- `Build/RollingBall.framework.js`
+- `Build/RollingBall.wasm`
+- `Build/RollingBall.loader.js`
 
-## Vercel Root Directory
+This is larger than the compressed build but removes the gzip-header
+dependency and is more reliable for this coursework deployment.
 
-Select the repository root. Do not select `Build`, `TemplateData`, or `docs`.
-
-## Build Settings
+## Vercel settings
 
 - Framework preset: Other
-- Build command: blank
-- Output directory: blank
+- Root Directory: repository root
+- Build Command: blank
+- Output Directory: blank
 - Environment variables: none
 
-## Full Project Archive
+The included `vercel.json` sets explicit content types and cache headers.
 
-The complete Unity editor project is intentionally not included in this repository because of its large size. Store it on Google Drive and add the confirmed share URL in `app.js`.
+## Local testing
+
+Use an HTTP server rather than opening the file directly:
+
+```bash
+npx serve .
+```
+
+## Full Unity project
+
+Keep the complete Unity editor project on Google Drive and add its confirmed
+share URL to `FULL_UNITY_PROJECT_URL` in `app.js`.

@@ -16,10 +16,10 @@ Rolling Ball is an Information and Communication Technology coursework game crea
 ```text
 ict-2025-rolling-ball-coursework/
 ├── Build/
-│   ├── Rolling Ball.data.gz
-│   ├── Rolling Ball.framework.js.gz
-│   ├── Rolling Ball.loader.js
-│   └── Rolling Ball.wasm.gz
+│   ├── RollingBall.data
+│   ├── RollingBall.framework.js
+│   ├── RollingBall.loader.js
+│   └── RollingBall.wasm
 ├── TemplateData/
 ├── docs/
 │   ├── original-unity-index.html
@@ -61,15 +61,15 @@ The corresponding website buttons remain hidden until real URLs are added.
 
 ## Run Locally
 
-Unity compressed WebGL files should be served with the correct HTTP headers. Opening `index.html` directly may not work.
+The supplied WebGL assets have been unpacked into standard `.data`, `.js`, and `.wasm` files so the project does not depend on a host applying `Content-Encoding: gzip`.
 
-A production-like local test requires a static server configured to return:
+Run the project through a local static server:
 
-- `Content-Encoding: gzip`
-- `Content-Type: application/wasm` for the `.wasm.gz` file
-- JavaScript content type for `.js.gz`
+```bash
+npx serve .
+```
 
-The easiest validation path is to deploy the repository to Vercel using the included `vercel.json`.
+Opening `index.html` directly may still fail because Unity WebGL expects HTTP delivery.
 
 ## Deploy to Vercel
 

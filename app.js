@@ -63,13 +63,13 @@ function configureLinks() {
 
 function loadUnityBuild() {
   const buildUrl = "Build";
-  const loaderUrl = `${buildUrl}/Rolling Ball.loader.js`;
+  const loaderUrl = `${buildUrl}/RollingBall.loader.js`;
 
   const config = {
     arguments: [],
-    dataUrl: `${buildUrl}/Rolling Ball.data.gz`,
-    frameworkUrl: `${buildUrl}/Rolling Ball.framework.js.gz`,
-    codeUrl: `${buildUrl}/Rolling Ball.wasm.gz`,
+    dataUrl: `${buildUrl}/RollingBall.data`,
+    frameworkUrl: `${buildUrl}/RollingBall.framework.js`,
+    codeUrl: `${buildUrl}/RollingBall.wasm`,
     streamingAssetsUrl: "StreamingAssets",
     companyName: "DefaultCompany",
     productName: "Rolling Ball",
