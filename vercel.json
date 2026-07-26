@@ -3,58 +3,46 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/Build/(.*)\\.data\\.gz",
+      "source": "/Build/RollingBall.data",
       "headers": [
         {
           "key": "Content-Type",
           "value": "application/octet-stream"
         },
         {
-          "key": "Content-Encoding",
-          "value": "gzip"
-        },
-        {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
         }
       ]
     },
     {
-      "source": "/Build/(.*)\\.wasm\\.gz",
+      "source": "/Build/RollingBall.wasm",
       "headers": [
         {
           "key": "Content-Type",
           "value": "application/wasm"
         },
         {
-          "key": "Content-Encoding",
-          "value": "gzip"
-        },
-        {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
         }
       ]
     },
     {
-      "source": "/Build/(.*)\\.framework\\.js\\.gz",
+      "source": "/Build/RollingBall.framework.js",
       "headers": [
         {
           "key": "Content-Type",
           "value": "application/javascript; charset=utf-8"
         },
         {
-          "key": "Content-Encoding",
-          "value": "gzip"
-        },
-        {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
         }
       ]
     },
     {
-      "source": "/Build/(.*)\\.loader\\.js",
+      "source": "/Build/RollingBall.loader.js",
       "headers": [
         {
           "key": "Content-Type",
