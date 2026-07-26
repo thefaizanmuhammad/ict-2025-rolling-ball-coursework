@@ -40,6 +40,8 @@ function showBanner(message, type) {
 }
 
 function showFatalError(error) {
+  console.error("Unity WebGL startup failed:", error);
+
   const message = error instanceof Error ? error.message : String(error);
   elements.unityLoading.hidden = true;
   elements.gameError.hidden = false;
@@ -72,7 +74,7 @@ function loadUnityBuild() {
     codeUrl: `${buildUrl}/RollingBall.wasm`,
     streamingAssetsUrl: "StreamingAssets",
     companyName: "DefaultCompany",
-    productName: "Rolling Ball",
+    productName: "Subway Copy",
     productVersion: "0.1",
     showBanner,
   };
@@ -83,9 +85,16 @@ function loadUnityBuild() {
 
   elements.buildStatus.textContent = "Loading";
   elements.unityLoading.hidden = false;
+  elements.gameError.hidden = true;
+  elements.gameErrorMessage.textContent = "";
+  elements.fullscreenButton.disabled = true;
+  elements.progressFill.style.width = "0%";
+  elements.loadingPercentage.textContent = "0%";
+  elements.progressTrack.setAttribute("aria-valuenow", "0");
 
   const loaderScript = document.createElement("script");
   loaderScript.src = loaderUrl;
+  console.info("Requesting Unity loader:", loaderUrl);
 
   loaderScript.addEventListener("load", () => {
     if (typeof createUnityInstance !== "function") {
@@ -93,24 +102,46 @@ function loadUnityBuild() {
       return;
     }
 
-    createUnityInstance(elements.canvas, config, (progress) => {
-      const percentage = Math.round(progress * 100);
-      elements.progressFill.style.width = `${percentage}%`;
-      elements.loadingPercentage.textContent = `${percentage}%`;
-      elements.progressTrack.setAttribute("aria-valuenow", String(percentage));
-    })
+    console.info("Unity loader script initialized:", loaderUrl);
+    console.info("Starting createUnityInstance.");
+
+    let startupPromise;
+
+    try {
+      startupPromise = createUnityInstance(elements.canvas, config, (progress) => {
+        const percentage = Math.round(progress * 100);
+        elements.progressFill.style.width = `${percentage}%`;
+        elements.loadingPercentage.textContent = `${percentage}%`;
+        elements.progressTrack.setAttribute("aria-valuenow", String(percentage));
+      });
+    } catch (error) {
+      console.error("createUnityInstance threw before returning:", error);
+      showFatalError(error);
+      return;
+    }
+
+    startupPromise
       .then((instance) => {
+        console.info("createUnityInstance succeeded.");
         unityInstance = instance;
         elements.unityLoading.hidden = true;
+        elements.gameError.hidden = true;
         elements.buildStatus.textContent = "Ready";
         elements.fullscreenButton.disabled = false;
         elements.canvas.focus();
       })
-      .catch(showFatalError);
+      .catch((error) => {
+        console.error("createUnityInstance rejected:", error);
+        showFatalError(error);
+      });
   });
 
   loaderScript.addEventListener("error", () => {
-    showFatalError("The Unity loader file could not be downloaded.");
+    const error = new Error(
+      `The Unity loader file could not be downloaded from ${loaderUrl}.`
+    );
+    console.error("Unity loader script network error:", error);
+    showFatalError(error);
   });
 
   document.body.append(loaderScript);
