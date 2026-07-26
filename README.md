@@ -45,32 +45,6 @@ The repository includes a responsive wrapper around the supplied Unity WebGL bui
 - Optional Google Drive link for the complete Unity editor project
 - Vercel headers for compressed Unity files
 
-## Add the Final Links
-
-Open `app.js` and update:
-
-```js
-const REPOSITORY_URL =
-  "https://github.com/FAIZANMUHAMMAD-311/ict-2025-rolling-ball-coursework";
-
-const FULL_UNITY_PROJECT_URL =
-  "YOUR_CONFIRMED_GOOGLE_DRIVE_LINK";
-```
-
-The corresponding website buttons remain hidden until real URLs are added.
-
-## Run Locally
-
-The supplied WebGL assets have been unpacked into standard `.data`, `.js`, and `.wasm` files so the project does not depend on a host applying `Content-Encoding: gzip`.
-
-Run the project through a local static server:
-
-```bash
-npx serve .
-```
-
-Opening `index.html` directly may still fail because Unity WebGL expects HTTP delivery.
-
 ## Complete Unity Project
 
 The full Unity editor project is much larger than the WebGL deployment output and should be hosted separately through Google Drive.
