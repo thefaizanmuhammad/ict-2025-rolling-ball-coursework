@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+  <meta
+    name="description"
+    content="Rolling Ball, a Unity game-development coursework project presented as a playable WebGL experience."
+  >
+  <title>Rolling Ball | Faizan Muhammad</title>
+  <link rel="icon" href="./TemplateData/favicon.ico">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#game" aria-label="Rolling Ball project home">
+        <strong>Rolling Ball</strong>
+        <span>Unity Coursework Project · 2025</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a class="active" href="#game">Game</a>
+        <a href="#about">About</a>
+        <a href="#deployment">Project Files</a>
+        <a href="#repository">Repository</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section id="game" class="game-layout" aria-labelledby="game-title">
+      <h1 id="game-title" class="sr-only">Play Rolling Ball</h1>
+
+      <aside class="sidebar">
+        <section class="panel info-panel" aria-labelledby="project-info-title">
+          <p class="eyebrow">Project information</p>
+          <h2 id="project-info-title">Rolling Ball</h2>
+
+          <dl class="project-meta">
+            <div>
+              <dt>Course</dt>
+              <dd>Information and Communication Technology</dd>
+            </div>
+            <div>
+              <dt>Year</dt>
+              <dd>2025</dd>
+            </div>
+            <div>
+              <dt>Engine</dt>
+              <dd>Unity</dd>
+            </div>
+            <div>
+              <dt>Build</dt>
+              <dd>WebGL</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="panel control-panel" aria-labelledby="controls-title">
+          <p class="eyebrow">Game controls</p>
+          <h2 id="controls-title">Browser Actions</h2>
+
+          <div class="control-actions">
+            <button id="fullscreen-button" type="button" disabled>
+              Enter Fullscreen
+            </button>
+            <button id="reload-button" type="button">
+              Reload Game
+            </button>
+          </div>
+
+          <p class="control-note">
+            Click inside the game window before using the controls provided by
+            the Unity build.
+          </p>
+        </section>
+
+        <section id="source-card" class="panel source-panel" hidden>
+          <p class="eyebrow">Full Unity project</p>
+          <h2>Source Build</h2>
+          <p>
+            The complete Unity project is stored externally because of its
+            large file size.
+          </p>
+          <a
+            id="source-project-link"
+            class="outline-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open Project Files
+          </a>
+        </section>
+      </aside>
+
+      <div class="game-column">
+        <section class="panel game-panel" aria-labelledby="player-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Playable Unity WebGL build</p>
+              <h2 id="player-title">Game Player</h2>
+            </div>
+            <span id="build-status" class="status-pill">Preparing</span>
+          </div>
+
+          <div id="unity-shell" class="unity-shell">
+            <canvas
+              id="unity-canvas"
+              width="960"
+              height="600"
+              tabindex="0"
+              aria-label="Rolling Ball Unity game"
+            ></canvas>
+
+            <div id="unity-loading" class="unity-loading" aria-live="polite">
+              <div class="loading-copy">
+                <strong>Loading Rolling Ball</strong>
+                <span id="loading-percentage">0%</span>
+              </div>
+              <div
+                class="progress-track"
+                role="progressbar"
+                aria-label="Game loading progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+              >
+                <div id="progress-fill" class="progress-fill"></div>
+              </div>
+            </div>
+
+            <div id="unity-warning" class="unity-warning" aria-live="polite"></div>
+
+            <div id="game-error" class="game-error" hidden>
+              <strong>The Unity build could not start.</strong>
+              <p id="game-error-message">
+                Reload the page or open the deployment in a modern desktop browser.
+              </p>
+            </div>
+          </div>
+
+          <p class="player-note">
+            The first load may take a little longer because the browser downloads
+            the compressed Unity game data.
+          </p>
+        </section>
+      </div>
+    </section>
+
+    <section id="about" class="content-section">
+      <p class="eyebrow">About this project</p>
+      <h2>A Unity coursework game delivered as a browser experience.</h2>
+
+      <div class="content-grid">
+        <p>
+          Rolling Ball was created as an Information and Communication
+          Technology coursework project using Unity. This repository presents
+          the supplied WebGL build inside a responsive public website.
+        </p>
+        <p>
+          The playable build remains unchanged. The surrounding HTML, CSS, and
+          JavaScript provide project information, loading feedback, fullscreen
+          support, and deployment configuration.
+        </p>
+      </div>
+    </section>
+
+    <section id="deployment" class="content-section">
+      <p class="eyebrow">Project files</p>
+      <h2>Web build on GitHub, complete Unity project on Drive.</h2>
+
+      <div class="content-grid">
+        <p>
+          The GitHub repository contains the deployable WebGL output and this
+          presentation website. Its compressed build remains small enough for a
+          standard public coursework repository.
+        </p>
+        <p>
+          The complete Unity editor project is much larger and can be shared
+          separately through Google Drive. Add the confirmed Drive URL in
+          <code>app.js</code> when it is ready.
+        </p>
+      </div>
+    </section>
+
+    <section id="repository" class="content-section repository-section">
+      <div>
+        <p class="eyebrow">Repository</p>
+        <h2>Unity WebGL build and deployment wrapper.</h2>
+        <p>
+          Add the public GitHub repository URL in <code>app.js</code> after
+          creating the repository.
+        </p>
+      </div>
+
+      <a
+        id="repository-link"
+        class="outline-link repository-link"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+        hidden
+      >
+        View GitHub Repository
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <strong>Rolling Ball — Unity Coursework Project</strong>
+    <span>Playable WebGL build · Information and Communication Technology</span>
+    <span>Faizan Muhammad</span>
+  </footer>
+</body>
+</html>
