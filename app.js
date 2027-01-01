@@ -1,10 +1,6 @@
 'use strict';
 
-/*
- * Fill these after creating the public repository and uploading the complete
- * Unity editor project to Google Drive.
- */
-const REPOSITORY_URL = "";
+const REPOSITORY_URL = "https://github.com/thefaizanmuhammad/ict-2025-rolling-ball-coursework";
 const FULL_UNITY_PROJECT_URL = "";
 
 const elements = {
